@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Digital Clock</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-clock"></i>
+                <span>NeonClock</span>
+            </div>
+            <div class="controls">
+                <button id="format-toggle" class="btn">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>24-Hour</span>
+                </button>
+                <button id="theme-toggle" class="btn">
+                    <i class="fas fa-moon"></i>
+                    <span>Dark Mode</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="clock-container">
+            <div class="time-display">
+                <span class="time-unit" id="hours">00</span>
+                <span class="separator">:</span>
+                <span class="time-unit" id="minutes">00</span>
+                <span class="separator">:</span>
+                <span class="time-unit" id="seconds">00</span>
+                <span class="ampm" id="ampm"></span>
+            </div>
+            <div class="date-display" id="date">Monday, January 1, 2023</div>
+
+            <div class="tabs">
+                <div class="tab active" data-tab="clock">Clock</div>
+                <div class="tab" data-tab="stopwatch">Stopwatch</div>
+                <div class="tab" data-tab="timer">Timer</div>
+            </div>
+
+            <div class="tab-content active" id="clock-tab">
+                <!-- Clock content is already displayed above -->
+                <p>Real-time digital clock with timezone support</p>
+            </div>
+
+            <div class="tab-content" id="stopwatch-tab">
+                <div class="stopwatch-display">00:00:00.00</div>
+                <div class="stopwatch-controls">
+                    <button class="control-btn start-btn" id="stopwatch-start">
+                        <i class="fas fa-play"></i> Start
+                    </button>
+                    <button class="control-btn pause-btn" id="stopwatch-pause" disabled>
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                    <button class="control-btn reset-btn" id="stopwatch-reset" disabled>
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+                <div id="stopwatch-laps"></div>
+            </div>
+
+            <div class="tab-content" id="timer-tab">
+                <div class="timer-display">25:00</div>
+                <div class="timer-inputs">
+                    <div class="timer-input">
+                        <input type="number" id="timer-hours" min="0" max="23" value="0">
+                        <label>Hours</label>
+                    </div>
+                    <div class="timer-input">
+                        <input type="number" id="timer-minutes" min="0" max="59" value="25">
+                        <label>Minutes</label>
+                    </div>
+                    <div class="timer-input">
+                        <input type="number" id="timer-seconds" min="0" max="59" value="0">
+                        <label>Seconds</label>
+                    </div>
+                </div>
+                <div class="timer-controls">
+                    <button class="control-btn start-btn" id="timer-start">
+                        <i class="fas fa-play"></i> Start
+                    </button>
+                    <button class="control-btn pause-btn" id="timer-pause" disabled>
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                    <button class="control-btn reset-btn" id="timer-reset">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Neon Digital Clock &copy; 2025 | Built with HTML, CSS & JavaScript</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
